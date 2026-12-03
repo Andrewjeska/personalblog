@@ -12,7 +12,7 @@ I want to see solar panels everywhere. On empty roofs like that one, on balconie
 
 ## Two panels and a stove
 
-I went to a yoga retreat in the north of Portugal that was completely off grid. Water came from a well. Power came from two solar panels feeding a battery. Nothing crazy, just two regular panels, each about the size of a bulletin board.
+I went to a yoga retreat that was completely off grid. Water came from a well. Power came from two solar panels feeding a battery. Nothing crazy, just two regular panels, each about the size of a bulletin board.
 
 That was it. And with that, the owner charged his phone, ran his tools, and cooked on one burner of an induction stove. Dinner, from two panels and some sunlight.
 
