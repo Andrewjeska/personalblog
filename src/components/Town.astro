@@ -46,7 +46,7 @@ const roofGrid = [1, 2, 3].map((i) => {
   return `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
 }).join(' ') + (() => { const a = lerp(q1, q4, 0.5), b = lerp(q2, q3, 0.5); return ` M${a[0]} ${a[1]} L${b[0]} ${b[1]}`; })();
 const roofPanels = [0, 1, 2].map((i) => panel(318 + i * 84, 424, 72, 44, 18, 4, 3));
-const balconyPanels = [0, 1, 2].map((r) => panel(974, 668 + r * 64, 46, 26, 0, 3, 2));
+const floors = [660, 726, 792];
 
 const blade = (L) => {
   const w = L * 0.13;
@@ -69,7 +69,8 @@ for (let r = 0; r < 4; r++) {
 const wires = [
   ...[0, 1, 2].map((i) => `M${354 + i * 84} 424 L${354 + i * 84} 446 L551 446 L551 812`),
   `M${(q1[0] + q4[0]) / 2} ${(q1[1] + q4[1]) / 2} L676 668 L676 812`,
-  ...[0, 1, 2].map((r) => `M974 ${668 + r * 64} L962 ${668 + r * 64} L962 822`),
+  // Balcony panels: a short cable from each panel up to its own apartment's outlet.
+  ...floors.map((y) => `M944 ${y + 14} L944 ${y - 8}`),
 ];
 const rays = Array.from({ length: 12 }, (_, i) => i * 30);
 ---
@@ -77,7 +78,7 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
 <svg class="town" viewBox="0 0 1440 900" role="img" aria-label="Cartoon town on green hills: an old apartment block with blue solar panels on its roof, a house with a paneled roof, a building with balcony panels, a sun and three wind turbines">
   <rect width="1440" height="900" fill={PAPER} />
 
-  <g transform="translate(1130 180)">
+  <g transform="translate(190 170)">
     <g id="sun" class="sun-body" role="button" tabindex="0" aria-label="Make the sun bigger">
       <g class="rays" stroke={INK} stroke-width="5" stroke-linecap="round">
         {rays.map((a) => <line x1="0" y1="-86" x2="0" y2="-112" transform={`rotate(${a})`} />)}
@@ -87,10 +88,10 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
   </g>
 
   <g class="cloud c1" fill="#FFFFFF" stroke={INK} stroke-width="3.5" stroke-linejoin="round">
-    <path d="M160 170 C158 140 196 128 218 146 C230 118 282 118 292 150 C322 144 342 168 330 190 L176 190 C162 190 158 180 160 170 Z" />
+    <path d="M1160 150 C1158 120 1196 108 1218 126 C1230 98 1282 98 1292 130 C1322 124 1342 148 1330 170 L1176 170 C1162 170 1158 160 1160 150 Z" />
   </g>
   <g class="cloud c2" fill="#FFFFFF" stroke={INK} stroke-width="3.5" stroke-linejoin="round">
-    <path d="M600 110 C598 86 628 76 646 90 C656 68 696 70 702 94 C726 90 742 108 732 126 L610 126 C598 126 596 118 600 110 Z" />
+    <path d="M640 120 C638 96 668 86 686 100 C696 78 736 80 742 104 C766 100 782 118 772 136 L650 136 C638 136 636 128 640 120 Z" />
   </g>
 
   <path d={backHill} fill="#B9DA9A" stroke={INK} stroke-width="3.5" stroke-linejoin="round" />
@@ -136,19 +137,19 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
     <rect x="732" y="770" width="46" height="78" rx="6" fill="#2F5D3A" />
   </g>
 
-  <!-- Balcony building -->
+  <!-- Balcony building: each apartment hangs a panel on its railing -->
   <g stroke={INK} stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
     <rect x="900" y="610" width="150" height="246" rx="6" fill={PAPER} />
-    {[0, 1, 2].map((r) => (
+    {floors.map((y) => (
       <g>
-        <rect x="918" y={636 + r * 64} width="36" height="34" rx="5" fill="#BFD9F2" />
-        <path d={`M890 ${672 + r * 64} L1060 ${672 + r * 64}`} fill="none" />
-      </g>
-    ))}
-    {balconyPanels.map((p) => (
-      <g>
-        <polygon points={p.outline} fill={BLUE} stroke-width="2.5" />
-        <path d={p.grid} fill="none" stroke={GRID} stroke-width="1.6" />
+        <rect x="986" y={y - 34} width="42" height="70" rx="5" fill="#BFD9F2" />
+        <path d={`M1007 ${y - 34} L1007 ${y + 36}`} fill="none" stroke-width="2.5" />
+        <rect x="936" y={y - 18} width="16" height="12" rx="3" fill="#FFD23F" stroke-width="2.5" />
+        <rect x="892" y={y + 40} width="166" height="9" rx="3" fill={SHADE} />
+        <path d={`M892 ${y + 12} L1058 ${y + 12}`} fill="none" />
+        <path d={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => `M${898 + i * 12} ${y + 12} L${898 + i * 12} ${y + 40}`).join(' ')} fill="none" stroke-width="2" />
+        <rect x="914" y={y + 14} width="60" height="30" rx="3" fill={BLUE} />
+        <path d={`M934 ${y + 14} L934 ${y + 44} M954 ${y + 14} L954 ${y + 44} M914 ${y + 29} L974 ${y + 29}`} fill="none" stroke={GRID} stroke-width="1.8" />
       </g>
     ))}
   </g>
@@ -164,7 +165,6 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
     <rect x="545" y="806" width="12" height="7" rx="2" fill={INK} />
     <rect x="662" y="812" width="28" height="36" rx="5" fill="#FFD23F" />
     <rect x="670" y="806" width="12" height="7" rx="2" fill={INK} />
-    <rect x="948" y="822" width="28" height="30" rx="5" fill="#FFD23F" />
   </g>
 
   <!-- Greenery: rooftop gardens, ivy, trees and hedges -->
