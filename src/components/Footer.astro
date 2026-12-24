@@ -1,19 +1,37 @@
 <footer>
-  <span>
-    &copy; {new Date().getFullYear()} Michael Anderjaska.
-    Powered by <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>.
-    <!-- Template by <a href="https://www.twitter.com/Charca" target="_blank" rel="noopener">Maxi Ferreira</a>. -->
+  <span>&copy; {new Date().getFullYear()} Michael Anderjaska · Powered by the sun (and <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>)</span>
+  <span class="links">
+    <a href="https://www.linkedin.com/in/manderjaska/">LinkedIn</a>
+    <a href="https://github.com/Andrewjeska">GitHub</a>
+    <a href="mailto:michael@anderjaska.com">Email</a>
   </span>
 </footer>
 
 <style>
   footer {
     color: var(--text-secondary);
-    font-size: .8em;
-    margin: 1em auto;
-    max-width: 1400px;
-    padding: 1em 2em;
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    font-family: var(--font-family-mono);
+    font-size: .8rem;
+    margin: 2em auto 1em;
+    max-width: 1320px;
+    padding: 1.5em 40px;
     width: 100%;
+  }
+
+  .links {
+    display: flex;
+    gap: 20px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
   }
 </style>

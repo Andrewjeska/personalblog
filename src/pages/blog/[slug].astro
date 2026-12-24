@@ -18,12 +18,12 @@ const permalink = `${Astro.site.href}blog/${slug}`;
 ---
 
 <BaseLayout title={title} description={description} permalink={permalink} current="blog">
-  <header>
-    <p>{publishDate} ~ {readingTime}</p>
-    <h1>{title}</h1>
-    <hr />
-  </header>
   <div class="container">
+    <header class="post-head">
+      <a class="mono back" href="/blog">← All writing</a>
+      <h1>{title}</h1>
+      <p class="mono meta">{publishDate} · {readingTime}</p>
+    </header>
     <article class="content">
       <Content />
     </article>
@@ -33,23 +33,25 @@ const permalink = `${Astro.site.href}blog/${slug}`;
 </BaseLayout>
 
 <style>
-  header {
-    text-align: center;
+  .post-head {
+    margin: 24px 0 32px;
   }
 
-  header h1 {
-    margin-bottom: 0.7em;
+  .back {
+    font-size: 0.85rem;
+    color: var(--green);
+    text-decoration: none;
   }
 
-  header p {
+  .post-head h1 {
+    margin: 16px 0 12px;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    line-height: 1;
+  }
+
+  .meta {
+    margin: 0;
+    font-size: 0.85rem;
     color: var(--text-secondary);
-    text-transform: uppercase;
-    font-family: var(--font-family-sans);
-    font-weight: 600;
-  }
-
-  header hr {
-    min-width: 100px;
-    width: 30%;
   }
 </style>
