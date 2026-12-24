@@ -72,7 +72,7 @@ const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short',
         <Town />
       </div>
       <figcaption>
-        <span>Wave your mouse over the town to make wind. Click the sun.</span>
+        <span>Move your mouse over the turbines to make wind. Click the sun.</span>
         <span class="output">Live output: <span id="kw">2.4</span> kW</span>
       </figcaption>
     </figure>
@@ -107,14 +107,12 @@ const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short',
     (area as any)._wind = true;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let boost = 0;
-    let prev: { x: number; y: number } | null = null;
     let raf = 0;
     let last = 0;
-    area.addEventListener('pointermove', (e) => {
-      if (prev) boost = Math.min(14, boost + Math.hypot(e.clientX - prev.x, e.clientY - prev.y) * 0.03);
-      prev = { x: e.clientX, y: e.clientY };
+    // Each pass of the pointer over a turbine adds one step of wind.
+    area.querySelectorAll('.turbine-hit').forEach((hit) => {
+      hit.addEventListener('pointerenter', () => { boost = Math.min(6, Math.round(boost) + 1); });
     });
-    area.addEventListener('pointerleave', () => { prev = null; });
     const sun = area.querySelector<SVGGElement>('#sun');
     let sunScale = 1;
     const growSun = () => {
@@ -128,7 +126,7 @@ const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short',
     const spins = Array.from(area.querySelectorAll<SVGGElement>('.spin, .rays'));
     const electrons = Array.from(area.querySelectorAll<SVGPathElement>('.electrons'));
     const tick = (t: number) => {
-      boost *= 0.985;
+      boost = Math.max(0, boost - 0.004);
       const rate = 1 + boost;
       spins.forEach((g) => g.getAnimations().forEach((a) => { a.playbackRate = rate; }));
       electrons.forEach((w) => w.getAnimations().forEach((a) => { a.playbackRate = sunScale; }));

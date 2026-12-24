@@ -142,8 +142,8 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
     <rect x="900" y="610" width="150" height="246" rx="6" fill={PAPER} />
     {floors.map((y) => (
       <g>
-        <rect x="984" y={y - 16} width="46" height="60" rx="5" fill="#BFD9F2" />
-        <path d={`M1007 ${y - 16} L1007 ${y + 40}`} fill="none" stroke-width="2.5" />
+        <rect x="984" y={y - 8} width="46" height="52" rx="5" fill="#BFD9F2" />
+        <path d={`M1007 ${y - 8} L1007 ${y + 40}`} fill="none" stroke-width="2.5" />
         <rect x="936" y={y - 14} width="16" height="11" rx="3" fill="#FFD23F" stroke-width="2.5" />
         <rect x="892" y={y + 40} width="166" height="9" rx="3" fill={SHADE} />
         <path d={`M892 ${y + 12} L1058 ${y + 12}`} fill="none" />
@@ -217,6 +217,7 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
         <path d={blade(t.L)} transform="rotate(240)" />
       </g>
       <circle r="11" fill="#E2552A" stroke={INK} stroke-width="3.5" />
+      <circle class="turbine-hit" r={t.L} fill="#000" fill-opacity="0" />
     </g>
   ))}
 </svg>
@@ -239,6 +240,10 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
 
   @keyframes town-flow {
     to { stroke-dashoffset: -34; }
+  }
+
+  .turbine-hit {
+    cursor: grab;
   }
 
   .sun-body {
