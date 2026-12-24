@@ -1,0 +1,64 @@
+<svg class="leaf-shadows" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <filter id="leafblur" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+  </defs>
+  <g class="leaves1" fill="#2F5D3A" filter="url(#leafblur)">
+    <ellipse cx="120" cy="80" rx="90" ry="40" transform="rotate(-30 120 80)" />
+    <ellipse cx="260" cy="40" rx="70" ry="30" transform="rotate(20 260 40)" />
+    <ellipse cx="40" cy="240" rx="80" ry="34" transform="rotate(60 40 240)" />
+    <ellipse cx="1300" cy="60" rx="110" ry="44" transform="rotate(-15 1300 60)" />
+    <ellipse cx="1420" cy="220" rx="90" ry="38" transform="rotate(50 1420 220)" />
+    <ellipse cx="1180" cy="10" rx="80" ry="30" transform="rotate(10 1180 10)" />
+    <ellipse cx="700" cy="-10" rx="120" ry="40" transform="rotate(-5 700 -10)" />
+    <ellipse cx="30" cy="900" rx="90" ry="36" transform="rotate(-40 30 900)" />
+    <ellipse cx="1400" cy="960" rx="100" ry="40" transform="rotate(35 1400 960)" />
+  </g>
+  <g class="leaves2" fill="#2F5D3A" filter="url(#leafblur)">
+    <ellipse cx="200" cy="170" rx="60" ry="24" transform="rotate(40 200 170)" />
+    <ellipse cx="420" cy="60" rx="70" ry="26" transform="rotate(-25 420 60)" />
+    <ellipse cx="1080" cy="120" rx="70" ry="26" transform="rotate(30 1080 120)" />
+    <ellipse cx="1360" cy="380" rx="60" ry="24" transform="rotate(-50 1360 380)" />
+    <ellipse cx="90" cy="620" rx="64" ry="24" transform="rotate(20 90 620)" />
+    <ellipse cx="1300" cy="760" rx="70" ry="26" transform="rotate(-20 1300 760)" />
+  </g>
+</svg>
+
+<style>
+  .leaf-shadows {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    mix-blend-mode: multiply;
+    opacity: var(--leaf-shadow-opacity);
+  }
+
+  .leaves1 {
+    animation: sway1 7s ease-in-out infinite alternate;
+  }
+
+  .leaves2 {
+    animation: sway2 11s ease-in-out infinite alternate;
+  }
+
+  @keyframes sway1 {
+    from { transform: translate(-24px, -8px) rotate(-1.5deg); }
+    to { transform: translate(24px, 12px) rotate(1.5deg); }
+  }
+
+  @keyframes sway2 {
+    from { transform: translate(18px, 10px) rotate(1deg); }
+    to { transform: translate(-18px, -10px) rotate(-1deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaves1,
+    .leaves2 {
+      animation: none;
+    }
+  }
+</style>

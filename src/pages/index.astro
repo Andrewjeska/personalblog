@@ -2,161 +2,405 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = 'Michael Anderjaska';
-const description = "Michael Anderjaska's Website";
+const description = "Free energy hacks. It's the sun. Michael Anderjaska writes about the energy transition, travel and building things.";
 const permalink = Astro.site.href;
 
 let allPosts = await Astro.glob('../data/blog-posts/*.md');
 allPosts = allPosts.sort((a, b) => new Date(b.frontmatter.publishDate).valueOf() - new Date(a.frontmatter.publishDate).valueOf());
+const slugOf = (post) => post.file.split('/').pop().split('.').shift();
+const latest = allPosts[0];
+const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+const blade = (L) => {
+  const w = L * 0.12;
+  return `M0 0 C${-w} ${-L * 0.3} ${-w * 0.6} ${-L * 0.8} 0 ${-L} C${w * 0.9} ${-L * 0.75} ${w * 1.1} ${-L * 0.3} 0 0 Z`;
+};
+const turbines = [
+  { x: 1080, y: 470, L: 82, dur: 3.4 },
+  { x: 1220, y: 520, L: 62, dur: 4.6 },
+  { x: 1360, y: 455, L: 91, dur: 2.8 },
+];
 ---
 
 <BaseLayout title={title} description={description} permalink={permalink}>
-  <div class="home-container">
-    <div class="home-hero">
-      <div class="home-copy">
-        <h1>Hi there!</h1>
-        <p>My name is <b>Michael Anderjaska</b>. I'm a software engineer and certified yoga instructor.</p>
-        <p> Welcome to my site!</p>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/manderjaska/">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
-          </a>
-          <a href="https://github.com/Andrewjeska">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5 .3-6.2 2.3zm44.2-1.7c-2.9 .7-4.9 2.6-4.6 4.9 .3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3 .7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3 .3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7 .7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3 .7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3 .7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
-          </a>
-          <a href="/assets/Michael_Anderjaska_Resume.pdf">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M320 464c8.8 0 16-7.2 16-16l0-288-80 0c-17.7 0-32-14.3-32-32l0-80L64 48c-8.8 0-16 7.2-16 16l0 384c0 8.8 7.2 16 16 16l256 0zM0 64C0 28.7 28.7 0 64 0L229.5 0c17 0 33.3 6.7 45.3 18.7l90.5 90.5c12 12 18.7 28.3 18.7 45.3L384 448c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64z"/></svg>
-          </a>
-        </div>
+  <section class="hero">
+    <div class="hero-copy">
+      {latest && (
+        <a class="pill" href={`/blog/${slugOf(latest)}`}>
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C12 14 12 10 12 7 M12 12 C8 12 5 9 5 5 C9 5 12 8 12 12 Z M12 9 C15 9 19 7 19 3 C15 3 12 5 12 9 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          New post · {latest.frontmatter.title}
+        </a>
+      )}
+      <div>
+        <h1>Free energy hacks.</h1>
+        <p class="kicker">It's the sun.</p>
       </div>
+      <p class="intro">Software engineer and certified yoga instructor, writing about the energy transition, travel, and the empty roof behind my apartment.</p>
+      <div class="ctas">
+        {latest && <a class="btn primary" href={`/blog/${slugOf(latest)}`}>Read the latest</a>}
+        <a class="btn" href="/about">About me</a>
+      </div>
+      <div class="cat-row">
+        <svg class="cat" width="112" height="112" viewBox="0 0 120 120" role="img" aria-label="A cat with buttered toast strapped to its back, spinning in mid-air forever">
+          <path d="M10 30 C16 16 28 8 42 6 M110 90 C104 104 92 112 78 114" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round" />
+          <g class="cat-spin" stroke="#1E2A22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M32 74 C14 72 10 54 20 46" fill="none" stroke-width="9" />
+            <path d="M32 74 C14 72 10 54 20 46" fill="none" stroke="#E8A15A" stroke-width="4.5" />
+            <rect x="38" y="80" width="8" height="16" rx="4" fill="#E8A15A" />
+            <rect x="50" y="82" width="8" height="16" rx="4" fill="#E8A15A" />
+            <rect x="62" y="82" width="8" height="16" rx="4" fill="#E8A15A" />
+            <rect x="74" y="80" width="8" height="16" rx="4" fill="#E8A15A" />
+            <ellipse cx="58" cy="74" rx="28" ry="16" fill="#E8A15A" />
+            <path d="M78 50 L80 34 L91 45 Z M94 44 L104 34 L104 50 Z" fill="#E8A15A" />
+            <circle cx="90" cy="60" r="16" fill="#E8A15A" />
+            <circle cx="85" cy="57" r="2.2" fill="#1E2A22" stroke="none" />
+            <circle cx="96" cy="57" r="2.2" fill="#1E2A22" stroke="none" />
+            <path d="M88.5 62 L92.5 62 L90.5 64.5 Z" fill="#E2552A" stroke-width="1.2" />
+            <path d="M86 67 C88 69 90 68 90.5 66 C91 68 93 69 95 67" fill="none" stroke-width="1.6" />
+            <path d="M78 62 L68 60 M78 65 L68 66 M103 62 L113 60 M103 65 L113 66" fill="none" stroke-width="1.4" />
+            <path d="M40 58 C36 46 42 38 50 40 C52 32 66 32 68 40 C76 38 82 46 76 58 Z" fill="#D9A35B" stroke="#8A5A26" stroke-width="2.5" />
+            <path d="M44 55 C41 46 46 42 52 44 C54 38 64 38 66 44 C72 43 76 48 72 55 Z" fill="#F6DFA6" stroke="none" />
+            <rect x="52" y="45" width="13" height="8" rx="2" fill="#FFE27A" stroke-width="1.5" />
+            <path d="M44 60 C52 64 64 64 74 60" fill="none" stroke="#6B4A2B" stroke-width="2" />
+          </g>
+        </svg>
+        <p class="mono cat-caption">Backup plan: the buttered-cat generator. Cats land on their feet, toast lands butter-side down. Physics pending.</p>
+      </div>
+    </div>
 
-      <div class="hero-image-container">
-        <picture style="border-radius:50%;">
-          <source srcset="/assets/home-illustration.webp" media="(min-width: 600px)">
-          <img class="hero-image" alt="Photo of Michael doing Yoga" src="/assets/home-illustration.webp" width="550" height="466">
-        </picture>
+    <figure class="hero-art">
+      <svg class="vine" width="150" height="130" viewBox="0 0 150 130" aria-hidden="true">
+        <path d="M6 124 C30 96 34 60 62 44 C90 28 104 10 140 6" fill="none" stroke="#2F5D3A" stroke-width="4" stroke-linecap="round" />
+        <path d="M34 86 C20 80 16 66 22 58 C34 62 40 74 34 86 Z" fill="#6E9E3E" stroke="#2F5D3A" stroke-width="2.5" />
+        <path d="M58 48 C48 34 52 20 62 16 C70 28 68 40 58 48 Z" fill="#6E9E3E" stroke="#2F5D3A" stroke-width="2.5" />
+        <path d="M70 40 C84 46 96 42 100 32 C88 24 76 28 70 40 Z" fill="#8DBA5A" stroke="#2F5D3A" stroke-width="2.5" />
+        <path d="M104 20 C106 8 116 2 126 4 C124 16 114 22 104 20 Z" fill="#8DBA5A" stroke="#2F5D3A" stroke-width="2.5" />
+      </svg>
+      <div class="art-frame" id="wind-area">
+        <img src="/assets/plotter-town.svg" width="1440" height="900" alt="Pen drawing of a small town on green hills: an old apartment block with solar racks on its roof, a house with a paneled roof, balcony panels, an orange spiral sun and three wind turbines" />
+        <svg class="turbines" viewBox="0 0 1440 900" aria-hidden="true">
+          {turbines.map((t) => (
+            <g transform={`translate(${t.x} ${t.y}) scale(1.4)`}>
+              <g class="spin" style={`animation-duration: ${t.dur}s`} fill="#F6F0E1" stroke="#1D2230" stroke-width="3" stroke-linejoin="round">
+                <path d={blade(t.L)} />
+                <path d={blade(t.L)} transform="rotate(120)" />
+                <path d={blade(t.L)} transform="rotate(240)" />
+              </g>
+              <circle r="8" fill="#E2552A" stroke="#1D2230" stroke-width="3" />
+            </g>
+          ))}
+        </svg>
+      </div>
+      <figcaption>
+        <span>Wave your mouse over the town to make wind</span>
+        <span class="output">Live output: <span id="kw">2.4</span> kW</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="writing">
+    <div class="writing-head">
+      <h2>Writing</h2>
+      <a class="mono" href="/blog">All posts</a>
+    </div>
+    <div class="cards">
+      {allPosts.map((post) => (
+        <a class="card" href={`/blog/${slugOf(post)}`}>
+          <span class="mono card-meta">{fmtDate(post.frontmatter.publishDate)}</span>
+          <span class="card-title">{post.frontmatter.title}</span>
+          <span class="card-desc">{post.frontmatter.description}</span>
+        </a>
+      ))}
+      <div class="card ghost">
+        <span class="mono card-meta">Coming up</span>
+        <span class="card-title small">Next post grows here.</span>
       </div>
     </div>
-    <div class="blog-container-home">
-      {allPosts.map((post, index) => {
-        const href = `/blog/${post.file.split('/').pop().split('.').shift()}`;
-        return (
-          <div>
-            { index !== 0 && <hr /> }
-            <div class="post-item">
-              <h2>
-                <a href={href}>{post.frontmatter.title}</a>
-              </h2>
-              <p>{post.frontmatter.description}</p>
-              <div class="post-item-footer">
-                <span class="post-item-date">— {post.frontmatter.publishDate}</span>
-              </div>
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  </div>
+  </section>
 </BaseLayout>
 
+<script>
+  function initWind() {
+    const area = document.getElementById('wind-area');
+    const out = document.getElementById('kw');
+    if (!area || !out || (area as any)._wind) return;
+    (area as any)._wind = true;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let boost = 0;
+    let prev: { x: number; y: number } | null = null;
+    let raf = 0;
+    let last = 0;
+    area.addEventListener('pointermove', (e) => {
+      if (prev) boost = Math.min(4, boost + Math.hypot(e.clientX - prev.x, e.clientY - prev.y) * 0.004);
+      prev = { x: e.clientX, y: e.clientY };
+    });
+    area.addEventListener('pointerleave', () => { prev = null; });
+    const spins = Array.from(area.querySelectorAll<SVGGElement>('.spin'));
+    const tick = (t: number) => {
+      boost *= 0.975;
+      const rate = 1 + boost;
+      spins.forEach((g) => g.getAnimations().forEach((a) => { a.playbackRate = rate; }));
+      if (t - last > 250) {
+        last = t;
+        out.textContent = (2.4 * rate * rate).toFixed(1);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => { if (!raf && !reduce.matches) raf = requestAnimationFrame(tick); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    reduce.addEventListener('change', () => (reduce.matches ? stop() : start()));
+    start();
+    document.addEventListener('astro:before-swap', stop, { once: true });
+  }
+  document.addEventListener('astro:page-load', initWind);
+</script>
+
 <style>
-  .social-links {
-    display: flex;
-    height: 3rem;
-    gap: .75rem
-  }
-
-  .social-links a {
-    display: flex;
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
     align-items: center;
+    margin: 24px 0 72px;
   }
 
-  .social-links svg {
-    width: 2rem;
-    height: 2rem;
-    fill: currentColor; /* This will make it inherit the text color */
-  }
-
-  .home-container {
+  .hero-copy {
     display: flex;
     flex-direction: column;
-   
+    gap: 22px;
   }
 
-  .home-hero {
+  .pill {
+    align-self: flex-start;
+    display: inline-flex;
     align-items: center;
-    /* justify-content: center; */
+    gap: 8px;
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-family: var(--font-family-mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+
+  h1 {
+    font-size: clamp(3.2rem, 6.4vw, 5.4rem);
+    line-height: 0.95;
+    margin: 0;
+  }
+
+  .kicker {
+    margin: 8px 0 0;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--green);
+  }
+
+  .intro {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    max-width: 30em;
+  }
+
+  .ctas {
     display: flex;
-    flex: 1;
-    margin: 2em 0 1em 0;
-    min-height: 400px;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
-  .home-copy {
-    flex: 1;
-    padding: 0 1em;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    border: 1.5px solid var(--text-main);
+    border-radius: 999px;
+    padding: 0 24px;
+    font-weight: 600;
+    text-decoration: none;
   }
 
-  .home-copy h1 {
-    font-weight: 700;
-    margin-bottom: 0.5em;
-    line-height: 1.3;
+  .btn.primary {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-contrast);
   }
 
-  .home-copy p {
-    font-size: 1.4em;
+  .btn.primary:hover {
+    filter: brightness(1.08);
+    color: var(--primary-contrast);
   }
 
-  .hero-image-container {
-    margin: 0 1em;
-    text-align: center;
+  .cat-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
   }
 
-  .hero-image-container picture {
-    display: block;
-    min-height: 200px;
-    border-radius: 50%;
-
+  .cat {
+    flex-shrink: 0;
+    color: var(--text-main);
   }
 
-  .caption {
-    font-size: .8em;
-    font-style: italic;
-    text-align: left;
+  .cat-spin {
+    transform-origin: 60px 60px;
+    animation: spin 2.4s linear infinite;
   }
 
-  .hero-image {
+  .cat-caption {
+    margin: 0;
+    max-width: 22em;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .hero-art {
+    position: relative;
+    margin: 0;
+  }
+
+  .vine {
+    position: absolute;
+    left: -28px;
+    top: -30px;
+    z-index: 2;
+  }
+
+  .art-frame {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    line-height: 0;
+    cursor: grab;
+    box-shadow: 0 0 0 1.5px var(--surface-border);
+  }
+
+  .art-frame img {
     width: 100%;
-    max-width: 400px;
-    margin-bottom: 1em;
-    border-radius: 50%; /* Add this line to make the image circular */
-    object-fit: cover; /* Add this to ensure the image fills the circular shape */
-    aspect-ratio: 1 / 1; /* Add this to maintain a perfect circle */
+    height: auto;
+    display: block;
   }
 
-  @media (max-width: 1200px) {
-    p {
-      font-size: 1.2em;
-    }
+  .turbines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
 
-    .hero-image {
-      max-width: 400px;
+  .spin {
+    animation: spin 3.4s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-art figcaption {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .output {
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .writing-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1.5px solid var(--text-main);
+    padding-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .writing-head h2 {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  .writing-head a {
+    font-size: 0.9rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--surface-border);
+    border-radius: 22px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  a.card:hover {
+    transform: translateY(-3px) rotate(-0.4deg);
+    border-color: var(--green);
+    color: inherit;
+  }
+
+  .card.ghost {
+    background: none;
+    border-style: dashed;
+    justify-content: center;
+  }
+
+  .card-meta {
+    font-size: 0.78rem;
+    color: var(--green);
+  }
+
+  .card-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .card-title.small {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .card-desc {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spin,
+    .cat-spin {
+      animation: none;
     }
   }
 
-  @media (max-width: 800px) {
-    .hero-image-container {
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .vine {
       display: none;
-    }
-
-    .home-container {
-      flex-direction: column;
-    }
-
-    .home-copy {
-      flex: 0;
-      padding-bottom: 2em;
-      text-align: left;
-      min-width: 100%;
     }
   }
 </style>
