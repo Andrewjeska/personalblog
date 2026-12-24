@@ -70,7 +70,7 @@ const wires = [
   ...[0, 1, 2].map((i) => `M${354 + i * 84} 424 L${354 + i * 84} 446 L551 446 L551 812`),
   `M${(q1[0] + q4[0]) / 2} ${(q1[1] + q4[1]) / 2} L676 668 L676 812`,
   // Balcony panels: a short cable from each panel up to its own apartment's outlet.
-  ...floors.map((y) => `M944 ${y + 14} L944 ${y - 8}`),
+  ...floors.map((y) => `M944 ${y + 14} L944 ${y - 3}`),
 ];
 const rays = Array.from({ length: 12 }, (_, i) => i * 30);
 ---
@@ -142,9 +142,9 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
     <rect x="900" y="610" width="150" height="246" rx="6" fill={PAPER} />
     {floors.map((y) => (
       <g>
-        <rect x="986" y={y - 34} width="42" height="70" rx="5" fill="#BFD9F2" />
-        <path d={`M1007 ${y - 34} L1007 ${y + 36}`} fill="none" stroke-width="2.5" />
-        <rect x="936" y={y - 18} width="16" height="12" rx="3" fill="#FFD23F" stroke-width="2.5" />
+        <rect x="984" y={y - 16} width="46" height="60" rx="5" fill="#BFD9F2" />
+        <path d={`M1007 ${y - 16} L1007 ${y + 40}`} fill="none" stroke-width="2.5" />
+        <rect x="936" y={y - 14} width="16" height="11" rx="3" fill="#FFD23F" stroke-width="2.5" />
         <rect x="892" y={y + 40} width="166" height="9" rx="3" fill={SHADE} />
         <path d={`M892 ${y + 12} L1058 ${y + 12}`} fill="none" />
         <path d={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => `M${898 + i * 12} ${y + 12} L${898 + i * 12} ${y + 40}`).join(' ')} fill="none" stroke-width="2" />
