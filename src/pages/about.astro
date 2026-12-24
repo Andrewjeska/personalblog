@@ -2,57 +2,42 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const title = 'About';
-const description = 'About Michael Anderjaska';
+const description = 'Michael Anderjaska: a h4cker pointing his skills at climate change.';
 const permalink = `${Astro.site.href}about`;
 ---
 
 <BaseLayout title={title} description={description} permalink={permalink} current="about">
   <div class="container">
-    <h1>About</h1>
-    <!-- <figure class="about-image">
-      <img src="/assets/about-illustration.webp" alt="Illustration of a notebook" width="330">
-      <figcaption>
-        Illustration by
-        <a href="https://icons8.com/illustrations/author/5c07e68d82bcbc0092519bb6" target="_blank" rel="noopener">Icons 8</a>
-        from
-        <a href="https://icons8.com/illustrations" target="_blank" rel="noopener">Ouch!</a>
-      </figcaption>
-    </figure> -->
-    <p>I'm Michael, an accomplished tech lead with <a target="_blank" href="https://www.linkedin.com/in/manderjaska/"><b>7 years of experience</b></a>.
-      I've worked with startups of every size, some of which were funded by <a target="_blank" href="https://techcrunch.com/2023/03/28/turntable-live-nee-tt-fm-raises-7m-ahead-of-public-launch/"><b>Founder's Fund</b></a> 
-      and <a target="_blank" href="https://techcrunch.com/2022/04/21/opendoor-alums-raise-7-75m-for-kindred-a-home-swapping-network-it-says-makes-travel-dramatically-more-affordable/"><b>A16Z</b></a>.
+    <p class="mono eyebrow">About</p>
+    <h1>I hack things until they work. Now I want to hack the grid.</h1>
+
+    <p>I'm Michael, a tech lead with <a target="_blank" href="https://www.linkedin.com/in/manderjaska/"><b>7 years of experience</b></a> building at startups, some backed by
+      <a target="_blank" href="https://techcrunch.com/2023/03/28/turntable-live-nee-tt-fm-raises-7m-ahead-of-public-launch/"><b>Founders Fund</b></a> and
+      <a target="_blank" href="https://techcrunch.com/2022/04/21/opendoor-alums-raise-7-75m-for-kindred-a-home-swapping-network-it-says-makes-travel-dramatically-more-affordable/"><b>a16z</b></a>.
     </p>
-    
 
-    <p>At my last role at <a target="_blank" href="https://seam.co"><b>Seam</b></a>, I successfully opened up a new product vertical by spearheading the <b><a target="_blank" href="https://www.seam.co/thermostats">Thermostat API</a></b> and successfully supported thousands of customers in deploying the API across their property fleet.</p>
+    <p>I've always been a <b>h4cker</b>. Not the Mr. Robot kind. The "how do we make this happen by Friday" kind. In college I spent my weekends at <a target="_blank" href="https://mlh.io"><b>MLH</b></a> hackathons, building something real in 24 hours on no sleep. I never really stopped working that way: find the core thing, ship it, and don't get hung up on petty nonsense. Imperfect and working beats perfect and imaginary.</p>
 
-    <p>When I'm deciding what to work on, I ask myself <b>"What can I do today that delivers real value?"</b> and do just that. That can mean spinning up a k8s cluster or meeting with customers directly to understand their pain-points.</p>
-      
-    <p> I believe that great engineers focus less on perfect syntax and more on <b>delivering value to customers</b>. Engineers have to remember that they're not paid to code, they're paid to drive business growth. </p>
+    <p>Right now I'm on the growth team at <a target="_blank" href="https://launchdarkly.com"><b>LaunchDarkly</b></a>, where our <b>self-serve plan signups have gone up 7x</b> since I joined. Growth work is simple to describe and hard to do: figure out what makes the number go up, then make the chart go up and to the right.</p>
 
-    <p>If you agree with this, <b><a target="_blank", href="mailto:michael@anderjaska.com">definitely get in touch with me</a></b></p>
+    <p>Here's what I keep coming back to. The technology for clean energy mostly exists. Panels are cheap. Batteries keep getting better. What's slow is the system: permits, paperwork, gatekeepers. So the question I care about is <b>how do we hack the system to fight climate change?</b> How do we make clean energy the easy default, and get <i>that</i> chart going up and to the right?</p>
 
-    <p>- Michael </p>
+    <p>That's what I write about here, and what I want to work on next. If you're building in energy or climate, <b><a target="_blank" href="mailto:michael@anderjaska.com">come talk to me</a></b>.</p>
 
+    <p>- Michael</p>
   </div>
 </BaseLayout>
 
 <style>
-  .about-image {
-    float: right;
-    margin: -3em -7em 2em 2em;
-    max-width: 300px;
+  .eyebrow {
+    margin: 24px 0 8px;
+    font-size: 0.85rem;
+    color: var(--green);
   }
 
-  .about-image img {
-    border-radius: 8px;
-    margin-bottom: 1.5em;
-  }
-
-  @media (max-width: 1020px) {
-    .about-image {
-      float: none;
-      margin: 0 auto 2em;
-    }
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    line-height: 1;
+    margin-bottom: 40px;
   }
 </style>

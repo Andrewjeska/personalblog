@@ -64,17 +64,26 @@ for (let r = 0; r < 4; r++) {
     windows.push({ x: 334 + c * 72, y: 480 + r * 84, broken: (r + c) % 3 === 0 });
   }
 }
+// Wires from each panel into its building. Each is drawn twice: an ink wire, then
+// a dotted line of 'electrons' that flows along it.
+const wires = [
+  ...[0, 1, 2].map((i) => `M${354 + i * 84} 424 L${354 + i * 84} 446 L551 446 L551 812`),
+  `M${(q1[0] + q4[0]) / 2} ${(q1[1] + q4[1]) / 2} L676 668 L676 812`,
+  ...[0, 1, 2].map((r) => `M974 ${668 + r * 64} L962 ${668 + r * 64} L962 822`),
+];
 const rays = Array.from({ length: 12 }, (_, i) => i * 30);
 ---
 
 <svg class="town" viewBox="0 0 1440 900" role="img" aria-label="Cartoon town on green hills: an old apartment block with blue solar panels on its roof, a house with a paneled roof, a building with balcony panels, a sun and three wind turbines">
   <rect width="1440" height="900" fill={PAPER} />
 
-  <g class="sun" transform="translate(1130 180)">
-    <g class="rays" stroke={INK} stroke-width="5" stroke-linecap="round">
-      {rays.map((a) => <line x1="0" y1="-86" x2="0" y2="-112" transform={`rotate(${a})`} />)}
+  <g transform="translate(1130 180)">
+    <g id="sun" class="sun-body" role="button" tabindex="0" aria-label="Make the sun bigger">
+      <g class="rays" stroke={INK} stroke-width="5" stroke-linecap="round">
+        {rays.map((a) => <line x1="0" y1="-86" x2="0" y2="-112" transform={`rotate(${a})`} />)}
+      </g>
+      <circle r="66" fill="#FFC94D" stroke={INK} stroke-width="4" />
     </g>
-    <circle r="66" fill="#FFC94D" stroke={INK} stroke-width="4" />
   </g>
 
   <g class="cloud c1" fill="#FFFFFF" stroke={INK} stroke-width="3.5" stroke-linejoin="round">
@@ -84,13 +93,13 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
     <path d="M600 110 C598 86 628 76 646 90 C656 68 696 70 702 94 C726 90 742 108 732 126 L610 126 C598 126 596 118 600 110 Z" />
   </g>
 
-  <path d={backHill} fill="#CFE3B8" stroke={INK} stroke-width="3.5" stroke-linejoin="round" />
+  <path d={backHill} fill="#B9DA9A" stroke={INK} stroke-width="3.5" stroke-linejoin="round" />
 
   {turbines.map((t) => (
     <polygon points={`${t.x - 9},${t.base} ${t.x + 9},${t.base} ${t.x + 3.5},${t.y} ${t.x - 3.5},${t.y}`} fill={PAPER} stroke={INK} stroke-width="3.5" stroke-linejoin="round" />
   ))}
 
-  <path d={frontHill} fill="#A9CF8E" stroke={INK} stroke-width="3.5" stroke-linejoin="round" />
+  <path d={frontHill} fill="#8CC56E" stroke={INK} stroke-width="3.5" stroke-linejoin="round" />
 
   <!-- Abandoned building, finally put to work -->
   <g stroke={INK} stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
@@ -144,12 +153,59 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
     ))}
   </g>
 
+
+  <!-- Wires and flowing electrons -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    {wires.map((d) => <path d={d} stroke={INK} stroke-width="7" />)}
+    {wires.map((d, i) => <path class="electrons" d={d} stroke="#FFD23F" stroke-width="4" style={`animation-delay: -${i * 0.17}s`} />)}
+  </g>
+  <g stroke={INK} stroke-width="3" stroke-linejoin="round">
+    <rect x="536" y="812" width="30" height="40" rx="5" fill="#FFD23F" />
+    <rect x="545" y="806" width="12" height="7" rx="2" fill={INK} />
+    <rect x="662" y="812" width="28" height="36" rx="5" fill="#FFD23F" />
+    <rect x="670" y="806" width="12" height="7" rx="2" fill={INK} />
+    <rect x="948" y="822" width="28" height="30" rx="5" fill="#FFD23F" />
+  </g>
+
+  <!-- Greenery: rooftop gardens, ivy, trees and hedges -->
+  <g stroke={INK} stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="916" cy="604" r="16" fill={LEAF} />
+    <circle cx="944" cy="596" r="20" fill={LEAF2} />
+    <circle cx="976" cy="602" r="16" fill={LEAF} />
+    <circle cx="1006" cy="596" r="19" fill={LEAF2} />
+    <circle cx="1036" cy="604" r="14" fill={LEAF} />
+    <circle cx="1018" cy="590" r="7" fill="#E2552A" />
+    <circle cx="930" cy="590" r="6" fill="#FFD23F" />
+    <path d="M846 840 C826 800 856 770 836 730 C822 700 846 676 840 656" fill="none" stroke="#2F5D3A" stroke-width="5" />
+    <ellipse cx="832" cy="800" rx="11" ry="6" fill={LEAF} transform="rotate(-30 832 800)" />
+    <ellipse cx="852" cy="752" rx="11" ry="6" fill={LEAF2} transform="rotate(30 852 752)" />
+    <ellipse cx="832" cy="712" rx="11" ry="6" fill={LEAF} transform="rotate(-30 832 712)" />
+    <ellipse cx="848" cy="676" rx="10" ry="6" fill={LEAF2} transform="rotate(30 848 676)" />
+    <path d="M1048 852 C1066 812 1040 780 1058 740 C1070 712 1052 690 1060 664" fill="none" stroke="#2F5D3A" stroke-width="5" />
+    <ellipse cx="1060" cy="810" rx="11" ry="6" fill={LEAF2} transform="rotate(30 1060 810)" />
+    <ellipse cx="1044" cy="764" rx="11" ry="6" fill={LEAF} transform="rotate(-30 1044 764)" />
+    <ellipse cx="1062" cy="720" rx="11" ry="6" fill={LEAF2} transform="rotate(30 1062 720)" />
+    <rect x="226" y="770" width="12" height="96" rx="4" fill="#8A5A26" />
+    <circle cx="232" cy="742" r="46" fill={LEAF} />
+    <circle cx="206" cy="770" r="26" fill={LEAF2} />
+    <circle cx="262" cy="764" r="28" fill={LEAF2} />
+    <rect x="1162" y="760" width="12" height="106" rx="4" fill="#8A5A26" />
+    <circle cx="1168" cy="736" r="42" fill={LEAF2} />
+    <circle cx="1142" cy="764" r="24" fill={LEAF} />
+    <circle cx="1196" cy="760" r="26" fill={LEAF} />
+    <rect x="128" y="800" width="10" height="66" rx="4" fill="#8A5A26" />
+    <circle cx="133" cy="782" r="30" fill="#5A8F35" />
+  </g>
   <g stroke={INK} stroke-width="3.5">
     <circle cx="610" cy="830" r="34" fill={LEAF} />
     <circle cx="560" cy="846" r="22" fill={LEAF2} />
     <circle cx="1150" cy="820" r="30" fill={LEAF2} />
     <circle cx="70" cy="828" r="40" fill={LEAF} />
     <circle cx="1390" cy="836" r="34" fill={LEAF} />
+    <circle cx="1270" cy="846" r="24" fill="#5A8F35" />
+    <circle cx="1310" cy="850" r="18" fill={LEAF2} />
+    <circle cx="480" cy="856" r="16" fill={LEAF2} />
+    <circle cx="880" cy="852" r="20" fill="#5A8F35" />
   </g>
   <rect x="0" y="866" width="1440" height="34" fill={INK} />
 
@@ -176,6 +232,27 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
     animation: town-spin 3s linear infinite;
   }
 
+  .electrons {
+    stroke-dasharray: 3 13;
+    animation: town-flow 0.9s linear infinite;
+  }
+
+  @keyframes town-flow {
+    to { stroke-dashoffset: -34; }
+  }
+
+  .sun-body {
+    cursor: pointer;
+    transform-origin: 0 0;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    outline: none;
+  }
+
+  .sun-body:focus-visible circle {
+    stroke: #2F6FD1;
+    stroke-width: 6;
+  }
+
   .rays {
     animation: town-spin 40s linear infinite;
   }
@@ -200,7 +277,8 @@ const rays = Array.from({ length: 12 }, (_, i) => i * 30);
   @media (prefers-reduced-motion: reduce) {
     .spin,
     .rays,
-    .cloud {
+    .cloud,
+    .electrons {
       animation: none;
     }
   }
