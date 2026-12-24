@@ -1,0 +1,207 @@
+---
+// The homepage town, drawn in one style: cream fills, thick ink outlines,
+// bright blue solar panels. Turbine blades spin via CSS; the page script
+// speeds them up when the visitor moves the pointer over the scene.
+const INK = '#1D2230';
+const PAPER = '#F6F0E1';
+const SHADE = '#E6DCC6';
+const BLUE = '#2F6FD1';
+const GRID = '#D6E4FF';
+const LEAF = '#6E9E3E';
+const LEAF2 = '#8DBA5A';
+
+const hill = (base, a1, f1, p1, a2, f2, p2) => {
+  let d = `M0 900 L0 ${base + a1 * Math.sin(p1) + a2 * Math.sin(p2)}`;
+  for (let x = 20; x <= 1440; x += 20) {
+    const y = base + a1 * Math.sin(x / f1 + p1) + a2 * Math.sin(x / f2 + p2);
+    d += ` L${x} ${y.toFixed(1)}`;
+  }
+  return d + ' L1440 900 Z';
+};
+const backHill = hill(560, 38, 260, 0.6, 22, 97, 1.3);
+const frontHill = hill(680, 26, 210, 2.1, 12, 71, 0);
+
+// A tilted solar panel: bottom edge from (x, y) to (x + w, y), raised by h, leaning by skew.
+const panel = (x, y, w, h, skew, cols, rows) => {
+  const A = [x, y], B = [x + w, y], C = [x + w + skew, y - h], D = [x + skew, y - h];
+  const lines = [];
+  for (let i = 1; i < cols; i++) {
+    const t = i / cols;
+    lines.push(`M${A[0] + w * t} ${A[1]} L${D[0] + w * t} ${D[1]}`);
+  }
+  for (let j = 1; j < rows; j++) {
+    const t = j / rows;
+    lines.push(`M${A[0] + skew * t} ${A[1] - h * t} L${B[0] + skew * t} ${B[1] - h * t}`);
+  }
+  return { outline: `${A} ${B} ${C} ${D}`, grid: lines.join(' '), legs: `M${x + 8} ${y} l0 8 M${x + w - 8} ${y} l0 8` };
+};
+// Panel lying on the house's left roof slope, from (644,652) up to (755,540).
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const s0 = [644, 652], s1 = [755, 540], inset = [30, 30];
+const q1 = lerp(s0, s1, 0.27), q2 = lerp(s0, s1, 0.82);
+const q3 = [q2[0] + inset[0], q2[1] + inset[1]], q4 = [q1[0] + inset[0], q1[1] + inset[1]];
+const roofQuad = [q1, q2, q3, q4].map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' ');
+const roofGrid = [1, 2, 3].map((i) => {
+  const a = lerp(q1, q2, i / 4), b = lerp(q4, q3, i / 4);
+  return `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+}).join(' ') + (() => { const a = lerp(q1, q4, 0.5), b = lerp(q2, q3, 0.5); return ` M${a[0]} ${a[1]} L${b[0]} ${b[1]}`; })();
+const roofPanels = [0, 1, 2].map((i) => panel(318 + i * 84, 424, 72, 44, 18, 4, 3));
+const balconyPanels = [0, 1, 2].map((r) => panel(974, 668 + r * 64, 46, 26, 0, 3, 2));
+
+const blade = (L) => {
+  const w = L * 0.13;
+  return `M0 0 C${-w} ${-L * 0.3} ${-w * 0.6} ${-L * 0.8} 0 ${-L} C${w * 0.9} ${-L * 0.75} ${w * 1.1} ${-L * 0.3} 0 0 Z`;
+};
+const turbines = [
+  { x: 1080, y: 400, base: 640, L: 118, dur: 3.2 },
+  { x: 1215, y: 470, base: 660, L: 88, dur: 4.2 },
+  { x: 1325, y: 380, base: 640, L: 124, dur: 2.7 },
+];
+const windows = [];
+for (let r = 0; r < 4; r++) {
+  for (let c = 0; c < 3; c++) {
+    if (r === 3 && c === 1) continue;
+    windows.push({ x: 334 + c * 72, y: 480 + r * 84, broken: (r + c) % 3 === 0 });
+  }
+}
+const rays = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+
+<svg class="town" viewBox="0 0 1440 900" role="img" aria-label="Cartoon town on green hills: an old apartment block with blue solar panels on its roof, a house with a paneled roof, a building with balcony panels, a sun and three wind turbines">
+  <rect width="1440" height="900" fill={PAPER} />
+
+  <g class="sun" transform="translate(1130 180)">
+    <g class="rays" stroke={INK} stroke-width="5" stroke-linecap="round">
+      {rays.map((a) => <line x1="0" y1="-86" x2="0" y2="-112" transform={`rotate(${a})`} />)}
+    </g>
+    <circle r="66" fill="#FFC94D" stroke={INK} stroke-width="4" />
+  </g>
+
+  <g class="cloud c1" fill="#FFFFFF" stroke={INK} stroke-width="3.5" stroke-linejoin="round">
+    <path d="M160 170 C158 140 196 128 218 146 C230 118 282 118 292 150 C322 144 342 168 330 190 L176 190 C162 190 158 180 160 170 Z" />
+  </g>
+  <g class="cloud c2" fill="#FFFFFF" stroke={INK} stroke-width="3.5" stroke-linejoin="round">
+    <path d="M600 110 C598 86 628 76 646 90 C656 68 696 70 702 94 C726 90 742 108 732 126 L610 126 C598 126 596 118 600 110 Z" />
+  </g>
+
+  <path d={backHill} fill="#CFE3B8" stroke={INK} stroke-width="3.5" stroke-linejoin="round" />
+
+  {turbines.map((t) => (
+    <polygon points={`${t.x - 9},${t.base} ${t.x + 9},${t.base} ${t.x + 3.5},${t.y} ${t.x - 3.5},${t.y}`} fill={PAPER} stroke={INK} stroke-width="3.5" stroke-linejoin="round" />
+  ))}
+
+  <path d={frontHill} fill="#A9CF8E" stroke={INK} stroke-width="3.5" stroke-linejoin="round" />
+
+  <!-- Abandoned building, finally put to work -->
+  <g stroke={INK} stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    {roofPanels.map((p) => (
+      <g>
+        <path d={p.legs} fill="none" />
+        <polygon points={p.outline} fill={BLUE} />
+        <path d={p.grid} fill="none" stroke={GRID} stroke-width="2" />
+      </g>
+    ))}
+    <rect x="300" y="432" width="270" height="438" rx="8" fill={PAPER} />
+    <rect x="532" y="432" width="38" height="438" fill={SHADE} />
+    {windows.map((w) => (
+      <g>
+        <rect x={w.x} y={w.y} width="44" height="56" rx="6" fill={w.broken ? SHADE : '#BFD9F2'} />
+        {w.broken ? <path d={`M${w.x + 8} ${w.y + 10} L${w.x + 22} ${w.y + 30} L${w.x + 34} ${w.y + 18}`} fill="none" stroke-width="2.5" /> : <path d={`M${w.x + 22} ${w.y} L${w.x + 22} ${w.y + 56}`} fill="none" stroke-width="2.5" />}
+      </g>
+    ))}
+    <rect x="410" y="796" width="52" height="74" rx="6" fill="#B8643A" />
+    <path d="M306 860 C322 820 296 780 314 740 C330 700 302 660 318 620 C330 590 312 560 322 530" fill="none" stroke="#2F5D3A" stroke-width="5" />
+    {[560, 620, 680, 740, 800].map((y, i) => (
+      <ellipse cx={i % 2 ? 330 : 302} cy={y} rx="12" ry="7" fill={i % 2 ? LEAF2 : LEAF} stroke-width="2.5" transform={`rotate(${i % 2 ? 30 : -30} ${i % 2 ? 330 : 302} ${y})`} />
+    ))}
+  </g>
+
+  <!-- House with a fully paneled roof -->
+  <g stroke={INK} stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="660" y="648" width="190" height="200" rx="6" fill={PAPER} />
+    <polygon points="644,652 755,540 866,652" fill="#B8643A" />
+    <polygon points={roofQuad} fill={BLUE} stroke-width="2.5" />
+    <path d={roofGrid} fill="none" stroke={GRID} stroke-width="2" />
+    <rect x="688" y="700" width="44" height="48" rx="6" fill="#BFD9F2" />
+    <rect x="778" y="700" width="44" height="48" rx="6" fill="#BFD9F2" />
+    <rect x="732" y="770" width="46" height="78" rx="6" fill="#2F5D3A" />
+  </g>
+
+  <!-- Balcony building -->
+  <g stroke={INK} stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="900" y="610" width="150" height="246" rx="6" fill={PAPER} />
+    {[0, 1, 2].map((r) => (
+      <g>
+        <rect x="918" y={636 + r * 64} width="36" height="34" rx="5" fill="#BFD9F2" />
+        <path d={`M890 ${672 + r * 64} L1060 ${672 + r * 64}`} fill="none" />
+      </g>
+    ))}
+    {balconyPanels.map((p) => (
+      <g>
+        <polygon points={p.outline} fill={BLUE} stroke-width="2.5" />
+        <path d={p.grid} fill="none" stroke={GRID} stroke-width="1.6" />
+      </g>
+    ))}
+  </g>
+
+  <g stroke={INK} stroke-width="3.5">
+    <circle cx="610" cy="830" r="34" fill={LEAF} />
+    <circle cx="560" cy="846" r="22" fill={LEAF2} />
+    <circle cx="1150" cy="820" r="30" fill={LEAF2} />
+    <circle cx="70" cy="828" r="40" fill={LEAF} />
+    <circle cx="1390" cy="836" r="34" fill={LEAF} />
+  </g>
+  <rect x="0" y="866" width="1440" height="34" fill={INK} />
+
+  {turbines.map((t) => (
+    <g transform={`translate(${t.x} ${t.y})`}>
+      <g class="spin" style={`animation-duration: ${t.dur}s`} fill={PAPER} stroke={INK} stroke-width="3.5" stroke-linejoin="round">
+        <path d={blade(t.L)} />
+        <path d={blade(t.L)} transform="rotate(120)" />
+        <path d={blade(t.L)} transform="rotate(240)" />
+      </g>
+      <circle r="11" fill="#E2552A" stroke={INK} stroke-width="3.5" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .town {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .spin {
+    animation: town-spin 3s linear infinite;
+  }
+
+  .rays {
+    animation: town-spin 40s linear infinite;
+  }
+
+  .cloud {
+    animation: town-drift 12s ease-in-out infinite alternate;
+  }
+
+  .c2 {
+    animation-duration: 16s;
+  }
+
+  @keyframes town-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes town-drift {
+    from { transform: translateX(-30px); }
+    to { transform: translateX(30px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spin,
+    .rays,
+    .cloud {
+      animation: none;
+    }
+  }
+</style>

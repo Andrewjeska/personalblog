@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Town from '../components/Town.astro';
 
 const title = 'Michael Anderjaska';
 const description = "Free energy hacks. It's the sun. Michael Anderjaska writes about the energy transition, travel and building things.";
@@ -11,15 +12,6 @@ const slugOf = (post) => post.file.split('/').pop().split('.').shift();
 const latest = allPosts[0];
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
-const blade = (L) => {
-  const w = L * 0.12;
-  return `M0 0 C${-w} ${-L * 0.3} ${-w * 0.6} ${-L * 0.8} 0 ${-L} C${w * 0.9} ${-L * 0.75} ${w * 1.1} ${-L * 0.3} 0 0 Z`;
-};
-const turbines = [
-  { x: 1080, y: 470, L: 82, dur: 3.4 },
-  { x: 1220, y: 520, L: 62, dur: 4.6 },
-  { x: 1360, y: 455, L: 91, dur: 2.8 },
-];
 ---
 
 <BaseLayout title={title} description={description} permalink={permalink}>
@@ -77,19 +69,7 @@ const turbines = [
         <path d="M104 20 C106 8 116 2 126 4 C124 16 114 22 104 20 Z" fill="#8DBA5A" stroke="#2F5D3A" stroke-width="2.5" />
       </svg>
       <div class="art-frame" id="wind-area">
-        <img src="/assets/plotter-town.svg" width="1440" height="900" alt="Pen drawing of a small town on green hills: an old apartment block with solar racks on its roof, a house with a paneled roof, balcony panels, an orange spiral sun and three wind turbines" />
-        <svg class="turbines" viewBox="0 0 1440 900" aria-hidden="true">
-          {turbines.map((t) => (
-            <g transform={`translate(${t.x} ${t.y}) scale(1.4)`}>
-              <g class="spin" style={`animation-duration: ${t.dur}s`} fill="#F6F0E1" stroke="#1D2230" stroke-width="3" stroke-linejoin="round">
-                <path d={blade(t.L)} />
-                <path d={blade(t.L)} transform="rotate(120)" />
-                <path d={blade(t.L)} transform="rotate(240)" />
-              </g>
-              <circle r="8" fill="#E2552A" stroke="#1D2230" stroke-width="3" />
-            </g>
-          ))}
-        </svg>
+        <Town />
       </div>
       <figcaption>
         <span>Wave your mouse over the town to make wind</span>
@@ -131,18 +111,19 @@ const turbines = [
     let raf = 0;
     let last = 0;
     area.addEventListener('pointermove', (e) => {
-      if (prev) boost = Math.min(4, boost + Math.hypot(e.clientX - prev.x, e.clientY - prev.y) * 0.004);
+      if (prev) boost = Math.min(14, boost + Math.hypot(e.clientX - prev.x, e.clientY - prev.y) * 0.03);
       prev = { x: e.clientX, y: e.clientY };
     });
     area.addEventListener('pointerleave', () => { prev = null; });
-    const spins = Array.from(area.querySelectorAll<SVGGElement>('.spin'));
+    const spins = Array.from(area.querySelectorAll<SVGGElement>('.spin, .rays'));
     const tick = (t: number) => {
-      boost *= 0.975;
+      boost *= 0.985;
       const rate = 1 + boost;
       spins.forEach((g) => g.getAnimations().forEach((a) => { a.playbackRate = rate; }));
       if (t - last > 250) {
         last = t;
-        out.textContent = (2.4 * rate * rate).toFixed(1);
+        const kw = 2.4 * rate * rate;
+        out.textContent = kw < 100 ? kw.toFixed(1) : Math.round(kw).toString();
       }
       raf = requestAnimationFrame(tick);
     };
@@ -279,23 +260,8 @@ const turbines = [
     box-shadow: 0 0 0 1.5px var(--surface-border);
   }
 
-  .art-frame img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
 
-  .turbines {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
 
-  .spin {
-    animation: spin 3.4s linear infinite;
-  }
 
   @keyframes spin {
     to { transform: rotate(360deg); }
@@ -387,7 +353,6 @@ const turbines = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .spin,
     .cat-spin {
       animation: none;
     }
