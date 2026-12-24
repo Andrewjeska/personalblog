@@ -27,10 +27,10 @@ const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short',
         <h1>Free energy hacks.</h1>
         <p class="kicker">It's the sun.</p>
       </div>
-      <p class="intro">Software engineer and certified yoga instructor, writing about the energy transition, travel, and green tech.</p>
+      <p class="intro">I'm Michael, a product engineer who helps <b>solar and microgrid startups</b> ship faster, grow faster, and put power back in people's hands.</p>
       <div class="ctas">
-        {latest && <a class="btn primary" href={`/blog/${slugOf(latest)}`}>Read the latest</a>}
-        <a class="btn" href="/about">About me</a>
+        <a class="btn primary" href="mailto:michael@anderjaska.com?subject=Let's%20talk%20climate">Work with me</a>
+        <a class="btn" href="#help">How I can help</a>
       </div>
       <div class="cat-row">
         <svg class="cat" width="112" height="112" viewBox="0 0 120 120" role="img" aria-label="A cat with buttered toast strapped to its back, spinning in mid-air forever">
@@ -76,6 +76,82 @@ const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short',
         <span class="output">Live output: <span id="kw">2.4</span> kW</span>
       </figcaption>
     </figure>
+  </section>
+
+  <section class="band who">
+    <p class="mono eyebrow">Who I help</p>
+    <h2 class="statement">Startups attacking climate change, especially <span class="hl">solar</span> and <span class="hl">microgrids</span>.</h2>
+    <p class="lede">I want to help the people building a cleaner, more equitable world, where folks make their own power. Even when the grid goes down, the sun keeps shining. You should own every watt that falls on your land.</p>
+  </section>
+
+  <section class="band" id="help">
+    <p class="mono eyebrow">How I can help</p>
+    <h2>Five hats, one goal: move you forward.</h2>
+    <div class="roles">
+      <div class="role">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5 L13.5 13.5 L8.5 15.5 L10.5 10.5 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <h3>Product manager</h3>
+        <p>Figure out what to build. Talk to the right people, learn what customers actually want, and own the product end to end.</p>
+      </div>
+      <div class="role">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L21 8 L12 13 L3 8 Z M3 12 L12 17 L21 12 M3 16 L12 21 L21 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <h3>Product engineer</h3>
+        <p>Own features from frontend to backend, and ship them.</p>
+      </div>
+      <div class="role">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="14" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7 L8 7.01 M8 17 L8 17.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <h3>Software engineer</h3>
+        <p>Build the systems behind your app so it stays scalable and your team can keep iterating fast.</p>
+      </div>
+      <div class="role">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 L3 4 M3 20 L21 20 M6 16 L11 11 L14 14 L20 7 M15 7 L20 7 L20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Growth engineer</h3>
+        <p>Find what gets customers to convert. Onboarding, small tweaks, even "Get a quote" versus "Contact us." Test it, see what moves the needle.</p>
+      </div>
+      <div class="role">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 A4 4 0 0 0 9 11.8 L4 16.8 L7.2 20 L12.2 15 A4 4 0 0 0 17.5 9.5 L15 12 L12 9 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <h3>Systems hacker</h3>
+        <p>Find the rules, the limits, and where they bend. Then use them to get you there faster.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band why-me">
+    <div class="stats">
+      <div class="stat"><span class="num">7</span><span class="label">years at startups, large and small</span></div>
+      <div class="stat"><span class="num">7x</span><span class="label">self-serve signups on LaunchDarkly's growth team since I joined</span></div>
+      <div class="stat"><span class="num">30+</span><span class="label">countries, and adaptable in all of them</span></div>
+    </div>
+    <div class="why-copy">
+      <p class="mono eyebrow">Why me</p>
+      <h2>Many hats. Obsessed with what makes people love your product.</h2>
+      <p>I've worked at startups of every size and I'm used to wearing whatever hat the week needs. I learned from Theo Browne himself, and I'm obsessed with growth engineering, app performance, and anything that delights users and makes them fall in love with what you've built.</p>
+    </div>
+  </section>
+
+  <section class="band think">
+    <p class="mono eyebrow">How I think</p>
+    <blockquote class="quote">When I play GTA V, I block the highway to see how long the game lets me get away with it before the cars get mad.</blockquote>
+    <p class="lede">Every system I meet, I look for the rules, the limits, and where it breaks. That's how I want to cut emissions from the power we use while still following the regulations. The solution lives in the fine print and between the lines.</p>
+  </section>
+
+  <section class="band off-cv">
+    <p class="mono eyebrow">Off the CV</p>
+    <h2>Things LinkedIn doesn't know.</h2>
+    <ul class="chips">
+      <li><b>Certified yoga instructor</b></li>
+      <li><b>Renovated my own house.</b> I can't do the electrical or plumbing myself (liability), but I know what correct looks like.</li>
+      <li><b>Travel hacker.</b> Rode a scooter the length of Vietnam, hiked the Himalayas, still know my numbers in Vietnamese.</li>
+      <li><b>Life systems optimizer.</b> Always min-maxing.</li>
+      <li><b>Surfer</b></li>
+      <li><b>Fixed my own knee without surgery,</b> with a lot of physio and strength training.</li>
+    </ul>
+  </section>
+
+  <section class="band why-climate">
+    <p class="mono eyebrow">Why climate</p>
+    <p class="big">I think most of the crises ahead of us will come back to climate change. If I do nothing, I feel complicit. Microgrids fight that, and they give people sovereignty over their own power.</p>
+    <a class="btn primary" href="mailto:michael@anderjaska.com?subject=Let's%20talk%20climate">Building in solar or microgrids? Let's talk.</a>
   </section>
 
   <section class="writing">
@@ -360,6 +436,180 @@ const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short',
     font-size: 1rem;
     line-height: 1.5;
     color: var(--text-secondary);
+  }
+
+
+  .band {
+    margin: 0 0 96px;
+  }
+
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+    color: var(--green);
+  }
+
+  .band h2 {
+    margin: 0 0 28px;
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    max-width: 22em;
+  }
+
+  .statement {
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem) !important;
+    line-height: 1.05;
+  }
+
+  .hl {
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 12px;
+    padding: 0 10px;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 38em;
+    font-size: 1.3rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+  }
+
+  .role {
+    background: var(--surface);
+    border: 1.5px solid var(--surface-border);
+    border-radius: 22px;
+    padding: 24px;
+    color: var(--green);
+  }
+
+  .role h3 {
+    margin: 14px 0 8px;
+    font-size: 1.3rem;
+    color: var(--text-main);
+  }
+
+  .role p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .why-me {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 1.5px solid var(--surface-border);
+    padding-bottom: 12px;
+  }
+
+  .num {
+    flex-shrink: 0;
+    min-width: 2.3em;
+    font-size: 3.4rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--green);
+  }
+
+  .label {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+
+  .why-copy p:not(.eyebrow) {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .quote {
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+    max-width: 24em;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .quote::before {
+    content: '\201C';
+    color: var(--green);
+  }
+
+  .quote::after {
+    content: '\201D';
+    color: var(--green);
+  }
+
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .chips li {
+    margin: 0;
+    background: var(--surface);
+    border: 1.5px solid var(--surface-border);
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    max-width: 34em;
+  }
+
+  .why-climate {
+    background: var(--green-soft);
+    border-radius: 32px;
+    padding: 48px;
+  }
+
+  .big {
+    margin: 0 0 28px;
+    max-width: 30em;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  @media (max-width: 900px) {
+    .why-me {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .why-climate {
+      padding: 28px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
