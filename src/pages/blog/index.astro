@@ -13,7 +13,7 @@ const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { day: 'numeric',
 <BaseLayout title={title} description={description} permalink={permalink} current="blog">
   <div class="container">
     <p class="mono eyebrow">Writing</p>
-    <h1>Notes from the roof.</h1>
+    <h1>Musings.</h1>
     <div class="list">
       {allPosts.map((post) => {
         const href = `/blog/${post.file.split('/').pop().split('.').shift()}`;
